@@ -40,6 +40,7 @@ int main()
 	view->cam.angle = {0, 0, pi/2};
 
 	#ifdef M_TreeGen
+		GetTreeGen().Init(view->aShape);
 		Menu* menu = TreeGen::CreateMenu();
 	#else
 		// Загрузка растений.
