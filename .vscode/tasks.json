@@ -25,9 +25,9 @@
             "problemMatcher": []
         },
         {
-            "label": "run: RpGame",
+            "label": "run: RpPlan",
             "type": "shell",
-            "command": "./RpGame",
+            "command": "./RpPlan",
             "options": {
                 "cwd": "${workspaceFolder}"
             },
@@ -36,6 +36,20 @@
                 "kind": "build",
                 "isDefault": true
             },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "run: TreeGen",
+            "type": "shell",
+            "command": "./TreeGen",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "scons: build",
             "problemMatcher": [],
             "presentation": {
                 "reveal": "always",

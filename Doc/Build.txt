@@ -9,7 +9,8 @@ sudo apt install scons clang libsdl2-dev libsdl2-image-dev
 scons
 
 3. Запуск.
-./RpGame
+./RpPlan - основное приложение.
+./TreeGen - генератор деревьев.
 
 4. Очистка (при пересборке).
 scons -c
@@ -48,7 +49,8 @@ cd "D:\ПутьДоПроекта\RpGame"
 scons
 
 7. Запуск полученного приложения.
-./RpGame.exe
+./RpPlan.exe - основное приложение.
+./TreeGen.exe - генератор деревьев.
 
 Для очистки файлов сборки:
 scons -c

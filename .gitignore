@@ -5,7 +5,7 @@
 *.exe
 
 # Имена.
-RpGame
-RpModeling
+RpPlan
+TreeGen
 web/
 .sconsign.dblite

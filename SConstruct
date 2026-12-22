@@ -27,13 +27,8 @@ filesSrcProj = Split("""
     Main.cpp
 """)
 
-# Запуск.
-envGEng.Program(
-	'RpGame',
-
-	# Исходники.
-	filesSrcProj,
-
+# Среда приложений (общие параметры сборки).
+envApp = envGEng.Clone(
 	# Папки поиска заголовочных файлов. Например #include "glm/glm.hpp" найдет в "Lib/glm/glm.hpp".
 	# Также нужно для отслеживания изменений в .h файлах (неявные зависимости).
 	CPPPATH = dirsIncLibGEng + dirsIncProj,
@@ -41,6 +36,16 @@ envGEng.Program(
 	# Пути поиска исполняемых библиотек.
 	LIBPATH = dirsLibGEng + dirsLibProj,
 
-	# Исполнямые библотеки.
-	LIBS = libsProj + libsGEng
+	# Исполняемые библиотеки.
+	LIBS = libsProj + libsGEng,
 )
+
+# Приложение.
+envApp.Program('RpPlan', filesSrcProj)
+
+# Генератор деревьев.
+envAppTreeGen = envApp.Clone()
+envAppTreeGen.Append(CPPDEFINES = ['M_TreeGen'])
+# Отдельный префикс объектных файлов (сборка из того же Main.cpp).
+envAppTreeGen.Append(OBJPREFIX = 'TreeGen_')
+envAppTreeGen.Program('TreeGen', filesSrcProj)
