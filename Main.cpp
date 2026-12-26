@@ -36,7 +36,7 @@ int main()
 	world.ground.reset(ground);
 
 	// Установка камеры.
-	view->cam.pos = {0, -3, 5};
+	view->cam.pos = {0, -12, 5};
 	view->cam.angle = {0, 0, pi/2};
 
 	#ifdef M_TreeGen
